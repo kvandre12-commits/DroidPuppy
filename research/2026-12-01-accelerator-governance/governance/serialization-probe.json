@@ -1,0 +1,108 @@
+{
+  "sharpedge_source": "imported (scripts.alpha_swarm.contracts)",
+  "cross_system": {
+    "sharpedge_len": 81,
+    "sharpedge_sha": "7ffe23e7363cce04a47f3619a6502cabd547b731d8f0d96443f521c5c7487dd6",
+    "indent2_len": 115,
+    "indent2_sha": "f003294efc1ef0f8b612c46f6a92ff8698e19e85a7a64a3c42d57a9d93ec205a",
+    "same_bytes": false,
+    "same_sha": false
+  },
+  "soundness": [
+    {
+      "id": "key-order-control",
+      "why": "sorted keys should neutralize order",
+      "expect": "MATCH",
+      "observed": "MATCH",
+      "verdict": "as-expected",
+      "a": "{'a': 1, 'b': 2}",
+      "b": "{'b': 2, 'a': 1}"
+    },
+    {
+      "id": "int-vs-float",
+      "why": "1 and 1.0 are numerically equal",
+      "expect": "MATCH",
+      "observed": "DIFFER",
+      "verdict": "*** CRACK ***",
+      "a": "{'x': 1}",
+      "b": "{'x': 1.0}"
+    },
+    {
+      "id": "signed-zero",
+      "why": "0.0 == -0.0 numerically",
+      "expect": "MATCH",
+      "observed": "DIFFER",
+      "verdict": "*** CRACK ***",
+      "a": "{'x': 0.0}",
+      "b": "{'x': -0.0}"
+    },
+    {
+      "id": "unicode-nfc-vs-nfd",
+      "why": "'caf\u00e9' composed vs decomposed look identical",
+      "expect": "MATCH",
+      "observed": "DIFFER",
+      "verdict": "*** CRACK ***",
+      "a": "{'name': 'caf\u00e9'}",
+      "b": "{'name': 'cafe\u0301'}"
+    },
+    {
+      "id": "int-key-vs-str-key",
+      "why": "distinct Python dicts (int 1 vs str '1')",
+      "expect": "DIFFER",
+      "observed": "MATCH",
+      "verdict": "*** CRACK ***",
+      "a": "{1: 'v'}",
+      "b": "{'1': 'v'}"
+    },
+    {
+      "id": "tuple-vs-list",
+      "why": "distinct Python types, same elements",
+      "expect": "DIFFER",
+      "observed": "MATCH",
+      "verdict": "*** CRACK ***",
+      "a": "{'x': [1, 2]}",
+      "b": "{'x': (1, 2)}"
+    },
+    {
+      "id": "bool-vs-int",
+      "why": "Python True == 1, but JSON true != 1",
+      "expect": "DIFFER",
+      "observed": "DIFFER",
+      "verdict": "as-expected",
+      "a": "{'x': True}",
+      "b": "{'x': 1}"
+    }
+  ],
+  "addressability": [
+    {
+      "id": "nan",
+      "payload": "{'x': nan}",
+      "status": "INVALID_JSON",
+      "detail": "{\"x\":NaN}"
+    },
+    {
+      "id": "infinity",
+      "payload": "{'x': inf}",
+      "status": "INVALID_JSON",
+      "detail": "{\"x\":Infinity}"
+    },
+    {
+      "id": "set-value",
+      "payload": "{'x': {1, 2, 3}}",
+      "status": "CRASH",
+      "detail": "TypeError: Object of type set is not JSON serializable"
+    },
+    {
+      "id": "bytes-value",
+      "payload": "{'x': b'\\x00\\x01'}",
+      "status": "CRASH",
+      "detail": "TypeError: Object of type bytes is not JSON serializable"
+    },
+    {
+      "id": "tuple-key",
+      "payload": "{(1, 2): 'v'}",
+      "status": "CRASH",
+      "detail": "TypeError: keys must be str, int, float, bool or None, not tuple"
+    }
+  ]
+}
