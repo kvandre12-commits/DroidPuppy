@@ -12,11 +12,14 @@ c86b269e629371cbe6ad982208e912a50f8598b35915ed5c6acafdfe211be2ed  ./governance/s
 19022d12e82aca57dececffe441cc8e00943888838664053d521beee597f3dd9  ./governance/serialization_probe.py
 733031422a650d7d92284ec1bdc2d95a4047b8be2612781a7ddeebefd5dc08b6  ./hardware/ACCELERATOR_MATRIX.md
 f3d74c9e9285c3e316a253b4fdceb07b79fb3c5a2f7f4e1f7ccbe234156561ab  ./hardware/NEON_INFERENCE.md
+d4b30b424092f26cce3d9f126c398eb1373e6591da3c1890d03f68fd42677801  ./hardware/SUSTAINED_THERMAL.md
 f40ef165b7968d2b08f75091cdb688277a2a9c550a9e30d32ee19f49a1cea527  ./hardware/results/android-sensor-result.json
 18066492dbb814086294b1ee398103f6cecaa9ca22dd021161dbb60138c536a0  ./hardware/results/cpu-sgemm-1thread.json
 974f172c7fbfd9d400dddcdbde86aef82b82d8c802e7379c03ee90111effc722  ./hardware/results/cpu-sgemm-result.json
 bf0bb2960ae2b967f35c7ffec1b3dd43e7f33e046cf6a213ee3816ae4a15bf47  ./hardware/results/int8-sgemm-1thread.json
 49e62170b5deadf82006c3ff2aa5b1108628d5ee71d78a1695b99c2920b02fff  ./hardware/results/int8-sgemm-8thread.json
+985bed46390d49d3b58162cd86c10574723dd7ad1622fa0d34b142b722956e67  ./hardware/results/int8-sustained.ndjson
+65e7f22189ad628d3fa63600f087e0c24f5d06b2e73e85fe623c8d0cbf5b89f7  ./hardware/results/int8-sustained.summary
 b67a370ab5c95c275006827f2aece389d5daca155d93a6e390d18ce1b18fc37f  ./hardware/results/local-inference-roofline-result.json
 c56c16745ba393aeba69d2552a22f9c52ebc4f62d4528d05122fa70a50cf2c42  ./hardware/results/native-compute-result.json
 adb1afc6e165d43b70e49d31fefff574716e64e6c8755a564073409f875b4215  ./hardware/results/neon-intelligence-result.json
@@ -35,3 +38,4 @@ adb1afc6e165d43b70e49d31fefff574716e64e6c8755a564073409f875b4215  ./hardware/res
 cde558b31ff9076be62a5967b69fe294650415728d638e5e20204190b71d2eee  ./hardware/src/sensor_access_probe.c
 e2eb12ee1d6afb3a7feb8ead08740d169c1d2bcb1129b89aafa6014b25ffa5e9  ./hardware/src/sgemm.comp
 4fbd5642ba15550b96c9213f86af9c9a1b17adaf9b4c97762d7e5c047f141987  ./hardware/src/sgemm_probe.c
+efd9fd059ed43ef15c70067f05f8f89f32661b24cd65871124096de554dbc7d5  ./hardware/src/sustained_int8_probe.c
