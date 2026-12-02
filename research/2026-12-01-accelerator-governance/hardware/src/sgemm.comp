@@ -1,0 +1,37 @@
+#version 450
+// Real tiled single-precision matrix multiply: C = A * B
+// A: MxK, B: KxN, C: MxN, all row-major float32.
+// Shared-memory tiling, 16x16 workgroup. Dims must be multiples of TS.
+layout(local_size_x = 16, local_size_y = 16) in;
+
+layout(std430, binding = 0) readonly  buffer BufA { float A[]; };
+layout(std430, binding = 1) readonly  buffer BufB { float B[]; };
+layout(std430, binding = 2) writeonly buffer BufC { float C[]; };
+
+const uint M = 1024u;
+const uint N = 1024u;
+const uint K = 1024u;
+const uint TS = 16u;
+
+shared float As[TS][TS];
+shared float Bs[TS][TS];
+
+void main() {
+    uint lx = gl_LocalInvocationID.x;
+    uint ly = gl_LocalInvocationID.y;
+    uint col = gl_GlobalInvocationID.x; // over N
+    uint row = gl_GlobalInvocationID.y; // over M
+
+    float acc = 0.0;
+    uint tiles = K / TS;
+    for (uint t = 0u; t < tiles; ++t) {
+        As[ly][lx] = A[row * K + (t * TS + lx)];
+        Bs[ly][lx] = B[(t * TS + ly) * N + col];
+        barrier();
+        for (uint k = 0u; k < TS; ++k) {
+            acc += As[ly][k] * Bs[k][lx];
+        }
+        barrier();
+    }
+    C[row * N + col] = acc;
+}

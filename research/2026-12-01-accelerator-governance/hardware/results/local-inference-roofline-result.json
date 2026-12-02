@@ -1,0 +1,15 @@
+{
+  "measurement": {
+    "attempts": 1,
+    "http_status": 200,
+    "latency_s": 39.91437790100099,
+    "request_bytes": 146,
+    "response_bytes": 1972,
+    "stream_lines": 16,
+    "ttft_s": 10.236428224998235
+  },
+  "output": "ROOFLINE_OK",
+  "thermal_delta_millic": 7700,
+  "thermal_hottest_after_millic": 59600,
+  "thermal_hottest_before_millic": 51900
+}

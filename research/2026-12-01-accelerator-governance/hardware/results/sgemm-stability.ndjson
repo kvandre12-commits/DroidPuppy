@@ -1,0 +1,5 @@
+{"backend":"/system/lib64/libvulkan.so","device":"Adreno","op":"sgemm_fp32","M":1024,"N":1024,"K":1024,"iters":30,"elapsed_s":1.458975,"gflop_total":64.425,"gflops":44.16,"checks":64,"failures":0,"max_abs_err":0.000000e+00}
+{"backend":"/system/lib64/libvulkan.so","device":"Adreno","op":"sgemm_fp32","M":1024,"N":1024,"K":1024,"iters":30,"elapsed_s":1.130956,"gflop_total":64.425,"gflops":56.96,"checks":64,"failures":0,"max_abs_err":0.000000e+00}
+{"backend":"/system/lib64/libvulkan.so","device":"Adreno","op":"sgemm_fp32","M":1024,"N":1024,"K":1024,"iters":30,"elapsed_s":1.125991,"gflop_total":64.425,"gflops":57.22,"checks":64,"failures":0,"max_abs_err":0.000000e+00}
+{"backend":"/system/lib64/libvulkan.so","device":"Adreno","op":"sgemm_fp32","M":1024,"N":1024,"K":1024,"iters":30,"elapsed_s":1.130645,"gflop_total":64.425,"gflops":56.98,"checks":64,"failures":0,"max_abs_err":0.000000e+00}
+{"backend":"/system/lib64/libvulkan.so","device":"Adreno","op":"sgemm_fp32","M":1024,"N":1024,"K":1024,"iters":30,"elapsed_s":1.126637,"gflop_total":64.425,"gflops":57.18,"checks":64,"failures":0,"max_abs_err":0.000000e+00}

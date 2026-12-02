@@ -1,0 +1,1 @@
+{"device":"CPU","op":"sgemm_fp32","threads":1,"M":1024,"N":1024,"K":1024,"elapsed_s":0.239304,"gflops":8.97,"checks":64,"failures":0,"max_abs_err":0.000000e+00}

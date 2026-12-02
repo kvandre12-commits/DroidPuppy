@@ -1,0 +1,56 @@
+{
+  "opencl": [
+    {
+      "library": "/data/data/com.termux/files/usr/lib/libOpenCL.so",
+      "loaded": true,
+      "platform_count": 0,
+      "platform_status": -1001
+    },
+    {
+      "error": "dlopen failed: library \"/vendor/lib64/libOpenCL.so\" needed or dlopened by \"/data/data/com.termux/files/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-aarch64-linux-android.so\" is not accessible for the namespace \"(default)\"",
+      "library": "/vendor/lib64/libOpenCL.so",
+      "loaded": false
+    },
+    {
+      "error": "dlopen failed: library \"/vendor/lib64/libOpenCL_adreno.so\" needed or dlopened by \"/data/data/com.termux/files/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-aarch64-linux-android.so\" is not accessible for the namespace \"(default)\"",
+      "library": "/vendor/lib64/libOpenCL_adreno.so",
+      "loaded": false
+    }
+  ],
+  "vulkan": [
+    {
+      "create_status": 0,
+      "devices": [
+        {
+          "api_version": "1.4.335",
+          "device_id": "0x0",
+          "device_type": 4,
+          "driver_version_raw": 109051910,
+          "name": "llvmpipe (LLVM 21.1.8, 128 bits)",
+          "vendor_id": "0x10005"
+        }
+      ],
+      "enumerate_status": 0,
+      "library": "/data/data/com.termux/files/usr/lib/libvulkan.so.1.4.360",
+      "loaded": true,
+      "physical_device_count": 1
+    },
+    {
+      "create_status": 0,
+      "devices": [
+        {
+          "api_version": "1.3.284",
+          "device_id": "0x44050001",
+          "device_type": 1,
+          "driver_version_raw": 2150760512,
+          "name": "Adreno (TM) 830",
+          "vendor_id": "0x5143"
+        }
+      ],
+      "enumerate_status": 0,
+      "library": "/system/lib64/libvulkan.so",
+      "loaded": true,
+      "physical_device_count": 1
+    }
+  ]
+}
