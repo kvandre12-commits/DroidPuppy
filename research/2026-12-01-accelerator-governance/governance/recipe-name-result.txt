@@ -1,0 +1,17 @@
+ONE PHRASE: "JSON with sort_keys off" — defensible readings:
+
+   plain json.dumps defaults               91B  4daf0160…  <- Puppy's intended reading
+   compact separators, unsorted            81B  80ced6c4…  <- Mike's first-pass reading
+   compact, unsorted, ensure_ascii=False   81B  80ced6c4…  <- Mike's first-pass reading
+   indent=2, unsorted                     115B  a4ea13df…
+
+   => the 4-word phrase expands to 3 distinct ids over ONE payload.
+
+Contrast — "sort_keys ON" is ALSO underspecified:
+   compact + sort_keys (SharpEdge)         81B  7ffe23e7…
+   defaults + sort_keys                    91B  77def72c…
+   => 2 distinct ids.
+
+LAW (scale-invariant): a provenance id is only as pinned as the LEAST
+pinned layer beneath it — value model, then recipe flags, then the
+recipe's own NAME. Shorthand is where provenance silently forks.
