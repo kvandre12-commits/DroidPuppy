@@ -1,0 +1,17 @@
+{
+  "crypto_units": {
+    "aes": true, "pmull": true, "sha1": true, "sha2": true,
+    "sha512": true, "sha3": true, "sm3": true, "sm4": true, "crc32": true,
+    "rng(RNDR)": true
+  },
+  "hw_rng": {
+    "first_two_differ": true,
+    "samples": 2000000, "retries": 0, "consecutive_repeats": 0,
+    "bit_fraction_ones": 0.49998,  "//": "ideal 0.50000",
+    "rate_Mvals_per_s": 19.3, "rate_MB_per_s": 154.2
+  },
+  "crc32": {
+    "vector_123456789": "0xCBF43926", "expected": "0xCBF43926", "correct": true,
+    "buffer_crc": "0x8895BB77", "throughput_GB_per_s": 4.30
+  }
+}
