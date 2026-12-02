@@ -1,0 +1,15 @@
+{
+  "evidence_schema": "sharpedge.alpha_swarm.evaluation_receipt.v1",
+  "evidence_vandress_id": "511502767c84e82ac1ec457308d1e64f6ec219707cabddf23280be3507b3ac37",
+  "scenarios_pass": true,
+  "identity_stable_across_providers": true,
+  "measurements": {
+    "sha256_GB_per_s": 1.55,
+    "aes256gcm_seal_GB_per_s": 1.21,
+    "aes256gcm_open_GB_per_s": 1.17,
+    "ed25519_sign_us": 70.54,
+    "ed25519_verify_us": 163.05,
+    "end_to_end_issue_verify_ms": 12.369,
+    "_note": "sw-only ARM SHA-256 ~0.3-0.6 GB/s; >1.5 implies ARMv8 SHA2 engaged"
+  }
+}
