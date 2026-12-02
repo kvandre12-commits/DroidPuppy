@@ -1,0 +1,32 @@
+A. CRACK SET across recipes (does the dialect change WHICH cases break?)
+
+case              truth   sharpedge_compact_asci indent2_ascii          compact_nonascii       sortkeys_off_default   
+----------------------------------------------------------------------------------------------------------------------
+key-order         MATCH   MATCH                  MATCH                  MATCH                  DIFFER*                
+int-vs-float      MATCH   DIFFER*                DIFFER*                DIFFER*                DIFFER*                
+signed-zero       MATCH   DIFFER*                DIFFER*                DIFFER*                DIFFER*                
+nfc-vs-nfd        MATCH   DIFFER*                DIFFER*                DIFFER*                DIFFER*                
+intkey-vs-strkey  DIFFER  MATCH*                 MATCH*                 MATCH*                 MATCH*                 
+tuple-vs-list     DIFFER  MATCH*                 MATCH*                 MATCH*                 MATCH*                 
+
+addressability (same across recipes unless noted):
+   nan        -> ['INVALID_JSON']
+   infinity   -> ['INVALID_JSON']
+   set        -> ['CRASH:TypeError']
+   bytes      -> ['CRASH:TypeError']
+   tuple-key  -> ['CRASH:TypeError']
+
+crack count per recipe: {'sharpedge_compact_ascii': 5, 'indent2_ascii': 5, 'compact_nonascii': 5, 'sortkeys_off_default': 6}
+
+B. SAME PAYLOAD, bytes + sha256 per recipe (reproducible seed below)
+
+   SEED PAYLOAD (copy to reproduce):
+   {'schema': 'receipt.v1', 'receipt_id': 'x', 'status': 'ok', 'evidence': ['a', 'b'], 'n': 3}
+
+   sharpedge_compact_ascii   81B  sha256=7ffe23e7363cce04a47f3619a6502cabd547b731d8f0d96443f521c5c7487dd6
+   indent2_ascii            115B  sha256=f003294efc1ef0f8b612c46f6a92ff8698e19e85a7a64a3c42d57a9d93ec205a
+   compact_nonascii          81B  sha256=7ffe23e7363cce04a47f3619a6502cabd547b731d8f0d96443f521c5c7487dd6
+   sortkeys_off_default      91B  sha256=4daf01609a27bd2c455eb27485287c8993702ce81320806392845648e66a2c4f
+
+   (sharpedge_compact_ascii is SharpEdge's payload_sha256 input;
+    indent2_ascii is droid_operator runtime.py:89 / team_workflows runtime.py:41.)
