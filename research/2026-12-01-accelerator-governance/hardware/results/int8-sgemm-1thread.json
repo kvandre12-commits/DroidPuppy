@@ -1,0 +1,1 @@
+{"kernel":"neon_int8_dotprod","N":1024,"threads":1,"iters":10,"seconds":0.4138,"GOPS":51.89,"checks":64,"failures":0}

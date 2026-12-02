@@ -1,0 +1,14 @@
+{
+  "asimd_neon": true,
+  "fp16_scalar(fphp)": true,
+  "fp16_vector(asimdhp)": true,
+  "dotprod(asimddp)": true,
+  "i8mm": true,
+  "bf16": true,
+  "sve": false,
+  "sve2": false,
+  "sme": false,
+  "neon_f32_dot_check": 110.0,
+  "neon_i8_dotprod_check": 64,
+  "quantized_inference_primitive": "usable"
+}
